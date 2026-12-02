@@ -196,6 +196,14 @@
         <a href="#offerings">Offerings</a>
         <a href="#contact">Contact</a>
       </nav> -->
+      <a href="https://www.facebook.com/MarvelousMountainMunchies" target="_blank" rel="noopener noreferrer"
+        aria-label="Marvelous Mountain Munchies on Facebook"
+        style="display: inline-flex; align-items: center; color: #1b4965;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.2h2.8V22h3.2z" />
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -262,40 +270,40 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
   <script>
-  const images = [
-    // { src: "Images/Logos/NighttimeLogo.jpg", alt: "Marvelous Mountain Munchies Logo" },
-    // { src: "Images/Logos/WinterHolidayLogo.jpg", alt: "Winter Holiday Special" },
-    { src: "Images/Logos/MMM_InitialLogo_Bears.png", alt: "Marvelous Mountain Munchies Logo" }
-  ];
+    const images = [
+      // { src: "Images/Logos/NighttimeLogo.jpg", alt: "Marvelous Mountain Munchies Logo" },
+      // { src: "Images/Logos/WinterHolidayLogo.jpg", alt: "Winter Holiday Special" },
+      { src: "Images/Logos/MMM_InitialLogo_Bears.png", alt: "Marvelous Mountain Munchies Logo" }
+    ];
 
-  const imgEl = document.getElementById("random-image");
-  const btnEl = document.getElementById("next-image");
+    const imgEl = document.getElementById("random-image");
+    const btnEl = document.getElementById("next-image");
 
-  function pickRandom(list, excludeIndex = -1) {
-    if (list.length === 0) return null;
-    if (list.length === 1) return { item: list[0], index: 0 };
+    function pickRandom(list, excludeIndex = -1) {
+      if (list.length === 0) return null;
+      if (list.length === 1) return { item: list[0], index: 0 };
 
-    let index;
-    do {
-      index = Math.floor(Math.random() * list.length);
-    } while (index === excludeIndex);
+      let index;
+      do {
+        index = Math.floor(Math.random() * list.length);
+      } while (index === excludeIndex);
 
-    return { item: list[index], index };
-  }
+      return { item: list[index], index };
+    }
 
-  let currentIndex = -1;
+    let currentIndex = -1;
 
-  function renderRandomImage() {
-    const result = pickRandom(images, currentIndex);
-    if (!result) return;
-    currentIndex = result.index;
-    imgEl.src = result.item.src;
-    imgEl.alt = result.item.alt;
-  }
+    function renderRandomImage() {
+      const result = pickRandom(images, currentIndex);
+      if (!result) return;
+      currentIndex = result.index;
+      imgEl.src = result.item.src;
+      imgEl.alt = result.item.alt;
+    }
 
-  renderRandomImage();
-  btnEl.addEventListener("click", renderRandomImage);
-</script>
+    renderRandomImage();
+    btnEl.addEventListener("click", renderRandomImage);
+  </script>
 </body>
 
 </html>
