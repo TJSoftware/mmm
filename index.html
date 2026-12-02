@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvelous Mountain Munchies</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #1b4965;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.65rem 1.15rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    section h2 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem;
+      background-color: var(--bg);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dt {
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    dt:first-child {
+      margin-top: 0;
+    }
+
+    dd {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">Marvelous Mountain Munchies</a>
+      <!-- <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#offerings">Offerings</a>
+        <a href="#contact">Contact</a>
+      </nav> -->
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <h1>Marvelous Mountain Munchies</h1>
+      <p>
+        We are a Colorado Cottage Food business specializing in small-batch, handcrafted baked goods. Our mission is to bring joy and comfort through our delicious treats, made with love and the finest ingredients.
+      </p>
+      <p>We are just starting out! Please check back soon for more information.</p>
+      <!-- <a class="btn" href="#contact">Get in Touch</a> -->
+    </section>
+
+    <!-- <section id="offerings">
+      <h2>Products &amp; Services</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Item or Service One</h3>
+          <p>Brief description of what is included, key specs, or how delivery works.</p>
+          <div class="price">$XX.00</div>
+          <a class="btn" href="#contact">Inquire / Order</a>
+        </article>
+
+        <article class="card">
+          <h3>Item or Service Two</h3>
+          <p>Brief description of a second offering, package tier, or product line.</p>
+          <div class="price">$XX.00</div>
+          <a class="btn" href="#contact">Inquire / Order</a>
+        </article>
+
+        <article class="card">
+          <h3>Custom Work</h3>
+          <p>Description of bespoke builds, consulting, or special orders available by request.</p>
+          <div class="price">Contact for Quote</div>
+          <a class="btn" href="#contact">Request Quote</a>
+        </article>
+      </div>
+    </section> -->
+
+    <section id="contact">
+      <h2>Contact Information</h2>
+      <dl>
+        <dt>Marvelous Mountain Munchies</dt>
+        <dd>Marvelous Mountain Munchies LLC</dd>
+
+        <dt>Email</dt>
+        <dd><a href="mailto:MarvelousMountainMunchies@Gmail.com">MarvelousMountainMunchies@Gmail.com</a></dd>
+
+        <dt>Phone</dt>
+        <dd><a href="tel:+19703080967">(970) 308-0967</a></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="year">2026</span> Marvelous Mountain Munchies. All rights reserved.</span>
+    <span><a href="#about">Top</a></span>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
