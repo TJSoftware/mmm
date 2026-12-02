@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -185,6 +186,7 @@
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="nav-wrap">
@@ -201,11 +203,16 @@
     <section class="hero" id="about">
       <h1>Marvelous Mountain Munchies</h1>
       <p>
-        We are a Colorado Cottage Food business specializing in small-batch, handcrafted baked goods. Our mission is to bring joy and comfort through our delicious treats, made with love and the finest ingredients.
+        We are a Colorado Cottage Food business specializing in small-batch, handcrafted baked goods. Our mission is to
+        bring joy and comfort through our delicious treats, made with love and the finest ingredients.
       </p>
       <p>We are just starting out! Please check back soon for more information.</p>
       <!-- <a class="btn" href="#contact">Get in Touch</a> -->
-       <img src="MMM_InitialLogo.png" alt="Marvelous Mountain Munchies Logo" style="max-width: 100%; height: auto; display: block; margin: 1rem auto;" />
+      <!-- <img src="MMM_InitialLogo.png" alt="Marvelous Mountain Munchies Logo" style="max-width: 100%; height: auto; display: block; margin: 1rem auto;" /> -->
+
+      <img id="random-image" alt="Marvelous Mountain Munchies Logo"
+        style="max-width: 100%; height: auto; display: block; margin: 1rem auto;" />
+      <!-- <button id="next-image" type="button">Show Another</button> -->
     </section>
 
     <!-- <section id="offerings">
@@ -254,5 +261,41 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+  <script>
+  const images = [
+    // { src: "Images/Logos/NighttimeLogo.jpg", alt: "Marvelous Mountain Munchies Logo" },
+    // { src: "Images/Logos/WinterHolidayLogo.jpg", alt: "Winter Holiday Special" },
+    { src: "Images/Logos/MMM_InitialLogo_Bears.png", alt: "Marvelous Mountain Munchies Logo" }
+  ];
+
+  const imgEl = document.getElementById("random-image");
+  const btnEl = document.getElementById("next-image");
+
+  function pickRandom(list, excludeIndex = -1) {
+    if (list.length === 0) return null;
+    if (list.length === 1) return { item: list[0], index: 0 };
+
+    let index;
+    do {
+      index = Math.floor(Math.random() * list.length);
+    } while (index === excludeIndex);
+
+    return { item: list[index], index };
+  }
+
+  let currentIndex = -1;
+
+  function renderRandomImage() {
+    const result = pickRandom(images, currentIndex);
+    if (!result) return;
+    currentIndex = result.index;
+    imgEl.src = result.item.src;
+    imgEl.alt = result.item.alt;
+  }
+
+  renderRandomImage();
+  btnEl.addEventListener("click", renderRandomImage);
+</script>
 </body>
+
 </html>
